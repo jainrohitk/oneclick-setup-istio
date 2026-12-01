@@ -1,0 +1,31 @@
+# Circuit breaker: cap concurrency so an overloaded backend sheds load (HTTP 503,
+# Envoy flag "UO") instead of queueing forever, and eject pods that keep failing.
+# Limits are deliberately tiny so the demo trips easily; size them from load tests.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: nginx
+spec:
+  host: nginxsvc
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 1
+      http:
+        http1MaxPendingRequests: 1
+        maxRequestsPerConnection: 1
+    outlierDetection:
+      consecutive5xxErrors: 3
+      interval: 10s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 100
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2
+  - name: v3
+    labels:
+      version: v3

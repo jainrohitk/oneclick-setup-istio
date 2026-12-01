@@ -1,0 +1,26 @@
+# Dark launch: only requests with header "x-canary: true" reach v3.
+# Everyone else stays on stable v1. Ideal for internal testers / beta users.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: nginx
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - nginx-gateway
+  http:
+  - name: canary-testers
+    match:
+    - headers:
+        x-canary:
+          exact: "true"
+    route:
+    - destination:
+        host: nginxsvc
+        subset: v3
+  - name: everyone-else
+    route:
+    - destination:
+        host: nginxsvc
+        subset: v1

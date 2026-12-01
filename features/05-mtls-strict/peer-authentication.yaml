@@ -1,0 +1,12 @@
+# Zero trust: workloads in this namespace accept ONLY mutual-TLS traffic from
+# mesh workloads. Plain-text clients outside the mesh are rejected.
+# (Default is PERMISSIVE, which accepts both, to ease migration.)
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  labels:
+    oneclick-istio/feature: "true"
+spec:
+  mtls:
+    mode: STRICT

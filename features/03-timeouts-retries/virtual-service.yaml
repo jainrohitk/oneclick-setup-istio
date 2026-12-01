@@ -1,0 +1,28 @@
+# Resilience: fail fast after 3s overall and retry transient failures up to 3
+# times (1s per try). Istio already retries twice by default; this makes the
+# policy explicit and adds a deadline so slow backends cannot pile up requests.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: nginx
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - nginx-gateway
+  http:
+  - name: resilient
+    timeout: 3s
+    retries:
+      attempts: 3
+      perTryTimeout: 1s
+      retryOn: 5xx,reset,connect-failure,refused-stream
+    route:
+    - destination:
+        host: nginxsvc
+        subset: v1
+      weight: 50
+    - destination:
+        host: nginxsvc
+        subset: v2
+      weight: 50

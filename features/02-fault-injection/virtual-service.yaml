@@ -1,0 +1,26 @@
+# Chaos testing without touching app code:
+#   50% of requests get a 2s delay, 10% fail with HTTP 503.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: nginx
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - nginx-gateway
+  http:
+  - name: chaos
+    fault:
+      delay:
+        percentage:
+          value: 50
+        fixedDelay: 2s
+      abort:
+        percentage:
+          value: 10
+        httpStatus: 503
+    route:
+    - destination:
+        host: nginxsvc
+        subset: v1

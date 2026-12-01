@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-v3
+  labels:
+    app: nginx
+    version: v3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+      version: v3
+  template:
+    metadata:
+      labels:
+        app: nginx      # "app" and "version" labels power Kiali graphs and Istio metrics
+        version: v3
+    spec:
+      containers:
+      - name: nginx
+        image: jainrohitk/nginx:v3
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 64Mi

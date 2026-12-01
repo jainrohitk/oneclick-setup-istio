@@ -1,0 +1,18 @@
+# Least privilege: nginx accepts traffic ONLY from the ingress gateway's
+# namespace. Other mesh workloads (even in the same namespace) are denied.
+# Identity comes from the mTLS certificate, not from IPs.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: nginx-allow-gateway-only
+  labels:
+    oneclick-istio/feature: "true"
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        namespaces: ["__GATEWAY_NS__"]

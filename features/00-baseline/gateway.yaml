@@ -1,0 +1,16 @@
+# Opens port 80 on the ingress gateway for any host.
+# __GATEWAY_SELECTOR__ is filled in by features/apply.sh for istioctl, helm or AKS.
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: nginx-gateway
+spec:
+  selector:
+    istio: __GATEWAY_SELECTOR__
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - "*"

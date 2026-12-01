@@ -1,10 +1,10 @@
+# Defines the subsets (versions) that VirtualServices can route to.
 apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
-  name: nginx-dr
-  namespace: ns1
+  name: nginx
 spec:
-  host: nginxsvc.ns1.svc.cluster.local
+  host: nginxsvc
   subsets:
   - name: v1
     labels:

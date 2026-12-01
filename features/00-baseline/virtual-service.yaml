@@ -1,0 +1,26 @@
+# Weighted canary: 30% v1, 30% v2, 40% v3. Change the weights, re-apply,
+# and the split changes instantly, with no redeploy and no extra replicas.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: nginx
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - nginx-gateway
+  http:
+  - name: weighted-canary
+    route:
+    - destination:
+        host: nginxsvc
+        subset: v1
+      weight: 30
+    - destination:
+        host: nginxsvc
+        subset: v2
+      weight: 30
+    - destination:
+        host: nginxsvc
+        subset: v3
+      weight: 40
