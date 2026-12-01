@@ -7,6 +7,7 @@
 [![Modes](https://img.shields.io/badge/mode-sidecar%20%7C%20ambient-blue)](docs/architecture.md#2-sidecar-vs-ambient-data-plane)
 [![Install](https://img.shields.io/badge/run%20on-kind%20%7C%20AKS%20%7C%20any%20cluster-success)](#step-0-pick-where-to-run-it)
 [![Lint](https://github.com/jainrohitk/oneclick-setup-istio/actions/workflows/lint.yml/badge.svg)](.github/workflows/lint.yml)
+[![Follow on LinkedIn](https://img.shields.io/badge/Follow-Rohit%20Kumar%20Jain-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jainrohitk/)
 
 One command creates a cluster (a **free local kind cluster** or **AKS**) or uses your own, installs Istio
 (**istioctl**, **Helm** or the **AKS managed add-on**, in **sidecar** or **ambient** mode),
@@ -176,3 +177,5 @@ az group delete -n istio-lab-rg --yes --no-wait   # AKS: deletes the cluster and
 ---
 
 Maintained by **Rohit Kumar Jain**. Feedback and PRs welcome. If this helped you, a ⭐ helps others find it.
+
+🔔 **[Follow me on LinkedIn](https://www.linkedin.com/in/jainrohitk/)** for practical, no-fluff content on Istio, Kubernetes and DevOps.
